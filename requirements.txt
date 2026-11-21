@@ -1,0 +1,4 @@
+nes-py @ git+https://github.com/Kautenja/nes-py.git@8d27b099f24a57afaac7339fab7ec0f1f96a59c8
+numpy
+pillow
+-e ./gym-tetris
