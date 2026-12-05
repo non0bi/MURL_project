@@ -15,5 +15,4 @@ rabbit_cli.exe
 *.pdb
 *.ilk
 
-results/
 *.png
