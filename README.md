@@ -55,6 +55,7 @@ git clone https://github.com/Kautenja/gym-tetris.git          # ships the NES RO
 python -m venv venv
 . venv/bin/activate              # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+pip install "pyglet==1.5.31"     # only for --render: nes-py pins 1.5.21, which crashes on Python 3.13
 
 ./build.sh                       # Windows (MSVC): build_msvc.bat
 ```
@@ -68,7 +69,7 @@ StackRabbit, gym-tetris, the ROM, the virtual environment and build outputs are 
 ```bash
 # one game (default: NES-like generated sequence, preview 1, level 18)
 python run_stackrabbit_nes.py --pieces 300 --seed 42 --snapshot final.png
-python run_stackrabbit_nes.py --preview 0 --sequence bag --seed 7 --render   # watch it play
+python run_stackrabbit_nes.py --preview 0 --sequence bag --seed 7 --render   # watch it play (--fps 0: full speed)
 
 # experiment: 20 seeds × preview {0,1}, 8 parallel workers
 python batch.py --games 20 --previews 0 1 --pieces 1500 --jobs 8 --out results/preview_0_1.csv

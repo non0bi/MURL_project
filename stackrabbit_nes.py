@@ -251,18 +251,27 @@ def _teleport(env, ram, step, oid, x, y, next_id, max_attempts=16, hold_step=16)
 
 
 def play_game(env, rabbit, shapes, *, seed=0, sequence=None, preview=1, max_pieces=300,
-              level=18, nes_level=None, log_every=0):
+              level=18, nes_level=None, log_every=0, fps=60):
     if sequence is None and preview > 1:
         raise ValueError("ROM piece mode only knows 1 next piece: use a generated sequence for preview > 1")
     env.reset(seed=seed)
     ram = env.unwrapped.ram
     if nes_level is not None:
         _write(ram, RAM_LEVEL, nes_level)
+    show = env.unwrapped.render_mode == "human"
+    next_frame = time.perf_counter()
 
     def step(action=0):
-        nonlocal frames
+        nonlocal frames, next_frame
         frames += 1
         env.step(action)
+        if show:
+            env.render()
+            if fps:
+                next_frame = max(next_frame + 1.0 / fps, time.perf_counter() - 0.1)
+                delay = next_frame - time.perf_counter()
+                if delay > 0:
+                    time.sleep(delay)
         if frames > limit_total:
             raise RuntimeError("frame limit exceeded (emulator stuck?)")
 
